@@ -21,3 +21,15 @@ PR with uart: https://github.com/zephyrproject-rtos/zephyr/pull/70774
 #Yocto
 
 meta-raspberry: https://git.yoctoproject.org/meta-raspberrypi
+
+# Rpi1 and u-boot related state:
+
+RPI to start Cortex-M33
+https://github.com/G33KatWork/RP1-Reverse-Engineering
+https://github.com/MichaelBell/rp1-hacking/
+
+
+
+u-boot RPI4/5:
+https://hechao.li/2021/12/20/Boot-Raspberry-Pi-4-Using-uboot-and-Initramfs/
+https://forums.raspberrypi.com/viewtopic.php?t=330177

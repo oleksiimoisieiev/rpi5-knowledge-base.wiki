@@ -17,9 +17,9 @@ local.conf should be updated with:
 
 # Layers
 
-> git://git.yoctoproject.org/poky - master
-> git://git.yoctoproject.org/meta-raspberrypi - master
-> https://git.openembedded.org/meta-openembedded - scartchgap
+> git://git.yoctoproject.org/poky - master  
+> git://git.yoctoproject.org/meta-raspberrypi - master  
+> https://git.openembedded.org/meta-openembedded - scartchgap  
 
 # build
 

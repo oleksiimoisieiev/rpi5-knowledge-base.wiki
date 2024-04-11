@@ -1,9 +1,5 @@
 bblayers.conf
 
-> # POKY_BBLAYERS_CONF_VERSION is increased each time build/conf/bblayers.conf
-> # changes incompatibly
-> POKY_BBLAYERS_CONF_VERSION = "2"
-
 > BBPATH = "${TOPDIR}"
 > BBFILES ?= ""
 

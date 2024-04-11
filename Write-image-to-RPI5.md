@@ -13,3 +13,8 @@ https://www.raspberrypi.com/documentation/computers/getting-started.html
   dtparam=uart0_console  
   enable_uart=1
 
+This change should be done to config.txt on sd card
+
+to see bootloader please add the following
+
+  uart_2ndstage=1

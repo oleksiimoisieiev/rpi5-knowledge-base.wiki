@@ -21,6 +21,6 @@ local.conf should be updated with:
 > git://git.yoctoproject.org/meta-raspberrypi - master
 > https://git.openembedded.org/meta-openembedded - scartchgap
 
-#build
+# build
 
 > bitbake core-image-minimal

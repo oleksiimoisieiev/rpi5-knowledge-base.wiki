@@ -8,7 +8,7 @@
 
 Follow instructions in **INSTALL** document.
 
-# XEN boot
+# XEN boot (no doamins)
 
 Copy **xen** binary to RPI5 boot partition.
 

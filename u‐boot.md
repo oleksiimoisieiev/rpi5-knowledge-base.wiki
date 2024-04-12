@@ -92,11 +92,54 @@ booti ${xen_addr_r} - ${fdt_addr}
 This exercise fllows:
 https://wiki.xenproject.org/wiki/Xen_ARM_with_Virtualization_Extensions/Allwinner
 
-XEN console is not shown when linux kernel is loaded. It can be enabled with below command, but will complain about uart IRQ153
+XEN console is not shown when linux kernel is loaded. It can be enabled with below command, but will complain about uart IRQ153 and we may lose Linux console. May help to delete unused uarts with the same IRQ:
 
 ```
 setenv bootargs "console=dtuart dtuart=/soc/serial@7d001000 dom0_mem=128M"
+
+fdt rm /soc/serial@7d001400
+fdt rm /soc/serial@7d001a00
 ```
+
+Xen Dom0 boot log:
+
+```
+(XEN) *** LOADING DOMAIN 0 ***
+(XEN) Loading d0 kernel from boot module @ 0000000000080000
+(XEN) Loading ramdisk from boot module @ 000000002dfaa000
+(XEN) Allocating 1:1 mappings totalling 128MB for dom0:
+(XEN) BANK[0] 0x00000008000000-0x00000010000000 (128MB)
+(XEN) Grant table range: 0x00000002800000-0x00000002840000
+(XEN) Allocating PPI 16 for event channel interrupt
+(XEN) d0: extended region 0: 0x2a00000->0x7e00000
+(XEN) d0: extended region 1: 0x10000000->0x3fa00000
+(XEN) d0: extended region 2: 0x40000000->0x1ffe00000
+(XEN) Loading zImage from 00000001f4000000 to 0000000008000000-000000000989ba00
+(XEN) Loading d0 initrd from 000000002dfaa000 to 0x000000000ee00000-0x000000000fe554fe
+(XEN) Loading d0 DTB to 0x000000000ec00000-0x000000000ec131e6
+(XEN) Initial low memory virq threshold set at 0x4000 pages.
+(XEN) Scrubbing Free RAM in background
+(XEN) Std. Loglevel: All
+(XEN) Guest Loglevel: All
+(XEN) *** Serial input to DOM0 (type 'CTRL-a' three times to switch input)
+(XEN) Freed 344kB init memory.
+(XEN) d0v0 Unhandled SMC/HVC: 0x84000050
+(XEN) d0v0 Unhandled SMC/HVC: 0x8600ff01
+(XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER4
+(XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER8
+(XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER12
+(XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER16
+(XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER20
+(XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER24
+(XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER28
+(XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER32
+(XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER36
+(XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER0
+(XEN) d0v1: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER0
+(XEN) d0v2: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER0
+(XEN) d0v3: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER0
+```
+
 
 # u-boot links
 

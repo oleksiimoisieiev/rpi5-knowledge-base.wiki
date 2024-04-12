@@ -142,7 +142,20 @@ Xen Dom0 boot log:
 
 # u-boot Zephyr boot
 
-Zephyr is built with memory range `reg = <0x0 0x80000 0x80000>;` 
+Zephyr has to be built with memory range where XEN relocating Zephyr binary. Look for below line in XEN log:
+
+```
+(XEN) Loading zImage from 0000000000080000 to 0000000060000000-0000000060038004
+```
+so memory for Zephyr should be defined like:
+```
+	zephyr,sram = &ram;
+
+	ram: memory@60000000 {
+		device_type = "mmio-sram";
+		reg = <0x00 0x60000000 DT_SIZE_M(16)>;
+	};
+```
 
 u-boot command:
 ```
@@ -171,9 +184,89 @@ fatload mmc 0 ${xen_addr_r} xen
 booti ${xen_addr_r} - ${fdt_addr}
 ```
 
-Somthing is crashed:
+XEN boot log:
 
 ```
+ Xen 4.19-unstable
+(XEN) Xen version 4.19-unstable (grygorii@) (aarch64-zephyr-elf-gcc (Zephyr SDK 0.16.3) 12.2.0) debug=y Thu Apr 11 15:33:36 EEST 2024
+(XEN) Latest ChangeSet: Fri Jan 5 10:46:44 2024 +0200 git:8ff1f6708a
+(XEN) build-id: 81400877508840d2162ff03548bb83af12be760b
+(XEN) Processor: 00000000414fd0b1: "ARM Limited", variant: 0x4, part 0xd0b,rev 0x1
+(XEN) 64-bit Execution:
+(XEN)   Processor Features: 1100000010111112 0000000000000010
+(XEN)     Exception Levels: EL3:64 EL2:64 EL1:64 EL0:64+32
+(XEN)     Extensions: FloatingPoint AdvancedSIMD
+(XEN)   Debug Features: 0000000010305408 0000000000000000
+(XEN)   Auxiliary Features: 0000000000000000 0000000000000000
+(XEN)   Memory Model Features: 0000000000101122 0000000010212122
+(XEN)   ISA Features:  0000100010211120 0000000000100001
+(XEN) 32-bit Execution:
+(XEN)   Processor Features: 0000000010010131:0000000000010000
+(XEN)     Instruction Sets: AArch32 A32 Thumb Thumb-2 Jazelle
+(XEN)     Extensions: GenericTimer
+(XEN)   Debug Features: 0000000004010088
+(XEN)   Auxiliary Features: 0000000000000000
+(XEN)   Memory Model Features: 0000000010201105 0000000040000000
+(XEN)                          0000000001260000 0000000002122211
+(XEN)   ISA Features: 0000000002101110 0000000013112111 0000000021232042
+(XEN)                 0000000001112131 0000000000010142 0000000001011121
+(XEN) Using SMC Calling Convention v1.2
+(XEN) Using PSCI v1.1
+(XEN) SMP: Allowing 4 CPUs
+(XEN) Generic Timer IRQ: phys=30 hyp=26 virt=27 Freq: 54000 KHz
+(XEN) GICv2 initialization:
+(XEN)         gic_dist_addr=000000107fff9000
+(XEN)         gic_cpu_addr=000000107fffa000
+(XEN)         gic_hyp_addr=000000107fffc000
+(XEN)         gic_vcpu_addr=000000107fffe000
+(XEN)         gic_maintenance_irq=25
+(XEN) GICv2: 320 lines, 4 cpus, secure (IID 0200143b).
+(XEN) XSM Framework v1.0.1 initialized
+(XEN) Initialising XSM SILO mode
+(XEN) Initialized GSX IRQ
+(XEN) Using scheduler: SMP Credit Scheduler rev2 (credit2)
+(XEN) Initializing Credit2 scheduler
+(XEN)  load_precision_shift: 18
+(XEN)  load_window_shift: 30
+(XEN)  underload_balance_tolerance: 0
+(XEN)  overload_balance_tolerance: -3
+(XEN)  runqueues arrangement: socket
+(XEN)  cap enforcement granularity: 10ms
+(XEN) load tracking window length 1073741824 ns
+(XEN) Allocated console ring of 32 KiB.
+(XEN) CPU0: Guest atomics will try 17 times before pausing the domain
+(XEN) Bringing up CPU1
+(XEN) CPU1: Guest atomics will try 15 times before pausing the domain
+(XEN) CPU 1 booted.
+(XEN) Bringing up CPU2
+(XEN) CPU2: Guest atomics will try 7 times before pausing the domain
+(XEN) CPU 2 booted.
+(XEN) Bringing up CPU3
+(XEN) CPU3: Guest atomics will try 15 times before pausing the domain
+(XEN) Brought up 4 CPUs
+(XEN) CPU 3 booted.
+(XEN) I/O virtualisation disabled
+(XEN) P2M: 40-bit IPA with 40-bit PA and 16-bit VMID
+(XEN) P2M: 3 levels with order-1 root, VTCR 0x00000000800a3558
+(XEN) Scheduling granularity: cpu, 1 CPU per sched-resource
+(XEN) Initializing Credit2 scheduler
+(XEN)  load_precision_shift: 18
+(XEN)  load_window_shift: 30
+(XEN)  underload_balance_tolerance: 0
+(XEN)  overload_balance_tolerance: -3
+(XEN)  runqueues arrangement: socket
+(XEN)  cap enforcement granularity: 10ms
+(XEN) load tracking window length 1073741824 ns
+(XEN) Adding cpu 0 to runqueue 0
+(XEN)  First cpu on runqueue, activating
+(XEN) Adding cpu 1 to runqueue 0
+(XEN) Adding cpu 2 to runqueue 0
+(XEN) Adding cpu 3 to runqueue 0
+(XEN) alternatives: Patching with alt table 00000a00002e5b58 -> 00000a00002e6cc8
+(XEN) CPU0 will use 24 loops workaround on exception entry
+(XEN) CPU3 will use 24 loops workaround on exception entry
+(XEN) CPU2 will use 24 loops workaround on exception entry
+(XEN) CPU1 will use 24 loops workaround on exception entry
 (XEN) *** LOADING DOMAIN 0 ***
 (XEN) Loading d0 kernel from boot module @ 0000000000080000
 (XEN) Loading ramdisk from boot module @ 000000002dfaa000
@@ -184,7 +277,7 @@ Somthing is crashed:
 (XEN) d0: extended region 0: 0x2a00000->0x3fa00000
 (XEN) d0: extended region 1: 0x40000000->0x5fe00000
 (XEN) d0: extended region 2: 0x80000000->0x1ffe00000
-(XEN) Loading zImage from 0000000000080000 to 0000000060000000-000000006001d004
+(XEN) Loading zImage from 0000000000080000 to 0000000060000000-0000000060038004
 (XEN) Loading d0 initrd from 000000002dfaa000 to 0x0000000068200000-0x00000000692554fe
 (XEN) Loading d0 DTB to 0x0000000068000000-0x00000000680130d2
 (XEN) Initial low memory virq threshold set at 0x4000 pages.
@@ -197,10 +290,17 @@ Somthing is crashed:
 (XEN) 3... 2... 1... 
 (XEN) *** Serial input to DOM0 (type 'CTRL-a' three times to switch input)
 (XEN) Freed 344kB init memory.
-(XEN) d0v0 Decoding instruction 0xa9bf7bfd is not supported
-(XEN) d0v0 unhandled Arm instruction 0xa9bf7bfd
-(XEN) d0v0 Unable to decode instruction
-(XEN) arch/arm/traps.c:1944:d0v0 HSR=0x00000092000047 pc=0x00000060001a2c gva=0x96cb0 gpa=0x00000000096cb0
+(XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER4
+(XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER8
+(XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER12
+(XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER16
+(XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER20
+(XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER24
+(XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER28
+(XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER32
+(XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER36
+(XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER0
+
 ```
 
 

@@ -10,7 +10,7 @@ Follow instructions in INSTALL document.
 
 # XEN boot
 
-Copy *xen* binary to RPI5 boot partition.
+Copy `````xen```` binary to RPI5 boot partition.
 
 In RPI5 config.txt file select '''xen''' binary to boot instead of standard kernel.
 

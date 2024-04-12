@@ -92,6 +92,11 @@ booti ${xen_addr_r} - ${fdt_addr}
 This exercise fllows:
 https://wiki.xenproject.org/wiki/Xen_ARM_with_Virtualization_Extensions/Allwinner
 
+XEN console is not shown when linux kernel is loaded. It can be enabled with below command, but will complain about uart IRQ153
+
+```
+setenv bootargs "console=dtuart dtuart=/soc/serial@7d001000 dom0_mem=128M"
+```
 
 # u-boot links
 

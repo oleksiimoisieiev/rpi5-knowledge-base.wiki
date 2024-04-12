@@ -194,8 +194,10 @@ and HW uart used as console by native Zephyr shall be disabled:
 	status = "disabled";
 	current-speed = <115200>;
 };
+```
 
 u-boot command to start **XEN**, which starts **Zephyr**:
+
 ```
 setenv xen_addr_r 0x02700000
 

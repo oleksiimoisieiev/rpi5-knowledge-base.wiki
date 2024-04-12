@@ -14,6 +14,7 @@ Copy *xen* binary to RPI5 boot partition.
 
 In RPI5 config.txt file select '''xen''' binary to boot instead of standard kernel.
 
+```
 {noformat}
 <syntaxhighlight lang="console">
 [all]
@@ -27,3 +28,4 @@ kernel=u-boot.bin
 uart_2ndstage=1
 </syntaxhighlight>
 {noformat}
+```

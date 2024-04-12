@@ -140,6 +140,67 @@ Xen Dom0 boot log:
 (XEN) d0v3: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER0
 ```
 
+# u-boot Zephyr boot
+
+Zephyr is built with memory range `reg = <0x0 0x80000 0x80000>;` 
+
+u-boot command:
+```
+setenv xen_addr_r 0x02700000
+
+fatload mmc 0 ${kernel_addr_r} zephyr.bin
+
+fdt addr ${fdt_addr} 0x40000
+fdt resize
+fdt chosen
+
+fdt set /chosen \#address-cells <1>
+fdt set /chosen \#size-cells <1>
+
+fdt mknod /chosen module@0
+fdt set /chosen/module@0 compatible "xen,linux-zimage" "xen,multiboot-module"
+fdt set /chosen/module@0 reg <${kernel_addr_r} 0x${filesize} >
+
+setenv bootargs "console=dtuart dtuart=/soc/serial@7d001000 dom0_mem=128M"
+fdt rm /soc/serial@7d001400 
+fdt rm /soc/serial@7d001a00
+
+fatload mmc 0 ${xen_addr_r} xen
+booti ${xen_addr_r} - ${fdt_addr}
+```
+
+Somthing is crashed:
+
+```
+(XEN) *** LOADING DOMAIN 0 ***
+(XEN) Loading d0 kernel from boot module @ 0000000000080000
+(XEN) Loading ramdisk from boot module @ 000000002dfaa000
+(XEN) Allocating 1:1 mappings totalling 512MB for dom0:
+(XEN) BANK[0] 0x00000060000000-0x00000080000000 (512MB)
+(XEN) Grant table range: 0x00000002800000-0x00000002840000
+(XEN) Allocating PPI 16 for event channel interrupt
+(XEN) d0: extended region 0: 0x2a00000->0x3fa00000
+(XEN) d0: extended region 1: 0x40000000->0x5fe00000
+(XEN) d0: extended region 2: 0x80000000->0x1ffe00000
+(XEN) Loading zImage from 0000000000080000 to 0000000060000000-000000006001d004
+(XEN) Loading d0 initrd from 000000002dfaa000 to 0x0000000068200000-0x00000000692554fe
+(XEN) Loading d0 DTB to 0x0000000068000000-0x00000000680130d2
+(XEN) Initial low memory virq threshold set at 0x4000 pages.
+(XEN) Scrubbing Free RAM in background
+(XEN) Std. Loglevel: All
+(XEN) Guest Loglevel: All
+(XEN) ***************************************************
+(XEN) PLEASE SPECIFY dom0_mem PARAMETER - USING 512M FOR NOW
+(XEN) ***************************************************
+(XEN) 3... 2... 1... 
+(XEN) *** Serial input to DOM0 (type 'CTRL-a' three times to switch input)
+(XEN) Freed 344kB init memory.
+(XEN) d0v0 Decoding instruction 0xa9bf7bfd is not supported
+(XEN) d0v0 unhandled Arm instruction 0xa9bf7bfd
+(XEN) d0v0 Unable to decode instruction
+(XEN) arch/arm/traps.c:1944:d0v0 HSR=0x00000092000047 pc=0x00000060001a2c gva=0x96cb0 gpa=0x00000000096cb0
+```
+
 
 # u-boot links
 

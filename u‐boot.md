@@ -165,6 +165,8 @@ setenv bootargs "console=dtuart dtuart=/soc/serial@7d001000 dom0_mem=128M"
 fdt rm /soc/serial@7d001400 
 fdt rm /soc/serial@7d001a00
 
+fdt print /chosen
+
 fatload mmc 0 ${xen_addr_r} xen
 booti ${xen_addr_r} - ${fdt_addr}
 ```

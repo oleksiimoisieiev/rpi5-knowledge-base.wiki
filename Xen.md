@@ -1,18 +1,18 @@
 # XEN sources
 
-repo: https://github.com/xen-troops/xen.git
+**repo:** https://github.com/xen-troops/xen.git
 
-branch: xen-4.19-xt0.1
+**branch:** xen-4.19-xt0.1
 
 # XEN build
 
-Follow instructions in INSTALL document.
+Follow instructions in **INSTALL** document.
 
 # XEN boot
 
-Copy `````xen```` binary to RPI5 boot partition.
+Copy **xen** binary to RPI5 boot partition.
 
-In RPI5 config.txt file select '''xen''' binary to boot instead of standard kernel.
+In RPI5 config.txt file select **xen** binary to boot instead of standard kernel.
 
 ```
 [all]

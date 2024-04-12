@@ -55,3 +55,24 @@ U-Boot>
 ```
 
 # u-boot Linux kernel boot
+
+Below u-boot scrip will boot standard RPI5 Linux kernel. Note that boot uses FDT prepared by RPI5 firmware and placed at ${fdt_addr}.
+It's also required to set **kernel_comp_addr_r** and **kernel_comp_size** to boot compressed kernel.
+```
+setenv kernel_comp_addr_r 0x0A000000
+setenv kernel_comp_size 12000000
+fatload mmc 0 ${kernel_addr_r} kernel_2712.img
+booti ${kernel_addr_r} - ${fdt_addr}
+```
+
+# u-boot links
+
+[PATCH v5 0/7] rpi5: initial support
+https://lists.denx.de/pipermail/u-boot/2024-January/544224.html
+
+https://hechao.li/2021/12/20/Boot-Raspberry-Pi-4-Using-uboot-and-Initramfs/
+
+https://forums.raspberrypi.com/viewtopic.php?t=330177
+
+https://stackoverflow.com/questions/69899667/raspberry-pi-4b-u-boot-bootloader-device-tree-addresses-dtb
+

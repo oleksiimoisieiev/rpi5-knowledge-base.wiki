@@ -142,11 +142,33 @@ Xen Dom0 boot log:
 
 # u-boot Zephyr boot
 
-Zephyr has to be built with memory range where XEN relocating Zephyr binary. Look for below line in XEN log:
+The below Kconfigs have to be enabled manually:
+```
+ CONFIG_XEN_DOM0
+```
+
+The **hypervisor** node has to be added in Zephyr device try which should use addresses allocated by **XEN** for `Grant table`. Look for below line in **XEN** log:
+
+```
+(XEN) Grant table range: 0x00000002800000-0x00000002840000
+```
+
+so **hypervisor** node for Zephyr should be defined like:
+```
+	hypervisor: hypervisor@2700000 {
+		compatible = "xen,xen";
+		reg = <0x00 0x2800000 0x40000>;
+		interrupts = <GIC_PPI 0x0f IRQ_TYPE_EDGE IRQ_DEFAULT_PRIORITY>;
+		interrupt-parent = <&gic>;
+	};
+```
+
+Zephyr has to be built with memory range where **XEN** relocating Zephyr binary. Look for below line in **XEN** log:
 
 ```
 (XEN) Loading zImage from 0000000000080000 to 0000000060000000-0000000060038004
 ```
+
 so memory for Zephyr should be defined like:
 ```
 	zephyr,sram = &ram;
@@ -157,7 +179,23 @@ so memory for Zephyr should be defined like:
 	};
 ```
 
-u-boot command:
+Console has to be defined using `xen_consoleio_hvc` as shown below with assumption Zephyr is Dom0:
+
+```
+	xen_consoleio_hvc: hvc {
+		compatible = "xen,hvc-uart";
+		status = "okay";
+	};
+```
+and HW uart used as console by native Zephyr shall be disabled:
+
+```
+&uart0 {
+	status = "disabled";
+	current-speed = <115200>;
+};
+
+u-boot command to start **XEN**, which starts **Zephyr**:
 ```
 setenv xen_addr_r 0x02700000
 
@@ -300,7 +338,7 @@ XEN boot log:
 (XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER32
 (XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER36
 (XEN) d0v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER0
-
+*** Booting Zephyr OS build v3.5.0-rc2-456-g99b7079815bd ***
 ```
 
 

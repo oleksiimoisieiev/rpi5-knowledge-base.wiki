@@ -1,0 +1,73 @@
+# Zephyr xenlib sources
+
+**repo:** https://github.com/xen-troops/zephyr-xenlib.git
+
+**branch:** main
+
+# Zephyr xenlib build
+
+1. In **Zephyr** source project folder add below file named **zephyr-xenlib.yaml** into the folder **submanifests/**
+
+```
+# Copyright (C) 2024 EPAM Systems.
+#
+# Enable zephyr-xenlib support
+
+manifest:
+  projects:
+    - name: zephyr-xenlib
+      url: https://github.com/xen-troops/zephyr-xenlib.git
+      revision: main
+```
+
+2. run **west update** in the root of the Zephyr project. The west will checkout **zephyr-xenlib** into Zephyr root folder
+
+```
+zephyr_proj/
+|- zephyr/
+|- modules/
+| ...
+|- zephyr-xenlib/  <-------
+```
+
+3. the below commits from pull request https://github.com/xen-troops/zephyr-xenlib/pull/53 have to be applied on top of **zephyr-xenlib** project:
+
+```
+  zephyr: Add _POSIX_C_SOURCE definition to fix build
+  zephyr: Switch to new barrier API
+  xen-dom-mgmt: Use DIV_ROUND_UP instead of ceiling_fraction
+```
+
+4. In **Zephyr** project enable below Kconfig options:
+
+```
+CONFIG_XEN_GRANT_TABLE=y
+CONFIG_COMMON_LIBC_MALLOC=y
+CONFIG_XEN_EVENTS=y
+```
+
+5. In **Zephyr** project enable below Kconfig options on top of **samples/hello_world** (or any other application) to test build of **zephyr-xenlib**:
+
+```
+CONFIG_HEAP_MEM_POOL_SIZE=16384
+CONFIG_DISK_ACCESS=y
+CONFIG_FILE_SYSTEM=y
+CONFIG_FILE_SYSTEM_LITTLEFS=y
+CONFIG_FS_LITTLEFS_BLK_DEV=y
+
+CONFIG_XEN_LIBFDT=y
+CONFIG_XEN_STORE_SRV=y
+CONFIG_XEN_DOMAIN_MANAGEMENT=y
+CONFIG_XRUN=y
+
+CONFIG_XEN_CONSOLE_SRV=y
+
+#CONFIG_XEN_SHELL=y
+CONFIG_XRUN_SHELL_CMDS=y
+
+CONFIG_XEN_VCH=y
+
+CONFIG_XSTAT=y
+CONFIG_XSTAT_SHELL_CMDS=y
+```
+

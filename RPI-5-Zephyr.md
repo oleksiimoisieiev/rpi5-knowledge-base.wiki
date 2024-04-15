@@ -38,6 +38,18 @@ west build -b rpi_5_xen_dom0 -p always samples/hello_world
 
 To build Zephyr blinky example replace **samples/hello_world** vs **samples/basic/blinky** in the above commands.
 
+# Native Zephyr boot on RPI5
+
+Copy **zephyr.bin** binary to RPI5 **bootfs** boot partition.
+
+In RPI5 **config.txt** file select **zephyr.bin** binary to boot it instead of standard RPI5 kernel.
+
+```
+[all]
+enable_uart=1
+uart_2ndstage=1
+kernel=u-boot.bin
+```
 
 # Zephyr boot under XEN from u-boot
 

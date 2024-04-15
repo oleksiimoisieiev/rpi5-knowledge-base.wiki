@@ -54,7 +54,7 @@ Hit any key to stop autoboot:  0
 U-Boot> 
 ```
 
-# u-boot Linux kernel boot
+# u-boot native Linux kernel boot
 
 Below u-boot script will boot standard RPI5 Linux kernel. 
 
@@ -70,7 +70,9 @@ fatload mmc 0 ${kernel_addr_r} kernel_2712.img
 booti ${kernel_addr_r} - ${fdt_addr}
 ```
 
-# u-boot Linux XEN boot
+# u-boot native Linux kernel boot under XEN
+
+u-boot commands to start **XEN**, which starts **Linux kernel**:
 
 ```
 setenv xen_addr_r 0x02700000

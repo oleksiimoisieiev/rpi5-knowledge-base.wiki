@@ -16,3 +16,5 @@ So they can't be enabled by default.
 
 Stopping work on this right now. Will continue if it will be necessary for debugging purposes.
 
+Link to discussion:
+https://forums.raspberrypi.com/viewtopic.php?t=362067

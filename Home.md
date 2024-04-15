@@ -14,5 +14,5 @@ TODO
    
 2. UART1
    
-![Board Conn](../blob/main/images/IMG_7814.jpg)
+![Board Conn](images/IMG_7814.jpg)
    

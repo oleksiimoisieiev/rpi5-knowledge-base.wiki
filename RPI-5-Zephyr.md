@@ -45,9 +45,9 @@ Assumption: XEN (**xen**) and u-boot (**u-boot.bin**) binaries prepared and plac
 
 Copy Zephyr **zephyr.bin** binary to RPI5 **bootfs** partition.
 
-[!NOTE]
-Note that boot uses FDT prepared by RPI5 firmware and placed at ${fdt_addr}.
-# u-boot Zephyr boot
+> [!NOTE]
+> Note that boot uses FDT prepared by RPI5 firmware and placed at ${fdt_addr}.
+
 
 u-boot command to start **XEN**, which starts **Zephyr**:
 

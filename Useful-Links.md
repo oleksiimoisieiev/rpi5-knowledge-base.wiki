@@ -14,10 +14,6 @@ TFA rpi5 support https://trustedfirmware-a.readthedocs.io/en/latest/plat/rpi5.ht
 
 ATF rpi5 support https://github.com/ARM-software/arm-trusted-firmware/tree/master/plat/rpi/rpi5
 
-# Zephyr
-PR with blinky: https://github.com/zephyrproject-rtos/zephyr/pull/70538
-PR with uart: https://github.com/zephyrproject-rtos/zephyr/pull/70774 
-
 # Yocto
 
 meta-raspberry: https://git.yoctoproject.org/meta-raspberrypi

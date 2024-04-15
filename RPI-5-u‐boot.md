@@ -103,6 +103,9 @@ booti ${xen_addr_r} - ${fdt_addr}
 This exercise follows:
 https://wiki.xenproject.org/wiki/Xen_ARM_with_Virtualization_Extensions/Allwinner
 
+> [!NOTE]
+> Linux can boot to login and console, but not all HW is working and dmesg shows high number of crashes.
+
 XEN console is not shown when Linux kernel is loaded. It can be enabled with below command, but XEN will complain about UART IRQ153 and we may lose Linux console. May help to delete unused UARTs with the same IRQ:
 
 ```

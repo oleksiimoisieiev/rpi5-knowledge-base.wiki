@@ -17,7 +17,7 @@ make CROSS_COMPILE=<path>/zephyr-sdk-0.16.3/aarch64-zephyr-elf/bin/aarch64-zephy
 
 # u-boot boot
 
-Copy **u-boot.bin** binary to RPI5 boot partition.
+Copy **u-boot.bin** binary to RPI5 **bootfs** boot partition.
 
 In RPI5 **config.txt** file select **u-boot.bin** binary to boot instead of standard kernel.
 
@@ -56,14 +56,20 @@ U-Boot>
 
 # u-boot Linux kernel boot
 
-Below u-boot scrip will boot standard RPI5 Linux kernel. Note that boot uses FDT prepared by RPI5 firmware and placed at ${fdt_addr}.
+Below u-boot script will boot standard RPI5 Linux kernel. 
+
+> [!NOTE]
+> Note that boot uses FDT prepared by RPI5 firmware and placed at ${fdt_addr}.
+
 It's also required to set **kernel_comp_addr_r** and **kernel_comp_size** to boot compressed kernel.
+
 ```
 setenv kernel_comp_addr_r 0x0A000000
 setenv kernel_comp_size 12000000
 fatload mmc 0 ${kernel_addr_r} kernel_2712.img
 booti ${kernel_addr_r} - ${fdt_addr}
 ```
+
 # u-boot Linux XEN boot
 
 ```

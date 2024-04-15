@@ -12,7 +12,7 @@ Follow instructions in **INSTALL** document.
 make XEN_TARGET_ARCH=arm64 CROSS_COMPILE=<path>/zephyr-sdk-0.16.3/aarch64-zephyr-elf/bin/aarch64-zephyr-elf- DESTDIR=build
 ```
 
-# XEN boot (no doamins)
+# XEN boot (no domains)
 
 Copy **xen** binary to RPI5 boot partition.
 

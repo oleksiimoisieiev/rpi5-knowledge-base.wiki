@@ -28,7 +28,7 @@ uart_2ndstage=1
 kernel=u-boot.bin
 ```
 
-# u-boot boot log
+u-boot boot log
 
 ```
 NOTICE:  BL31: v2.6(release):v2.6-239-g2a9ede0bd

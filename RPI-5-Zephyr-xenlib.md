@@ -72,7 +72,7 @@ CONFIG_XSTAT_SHELL_CMDS=y
 ```
 To test CONFIG_XEN_SHELL below diff can be applied to **samples/hello_world** `main.c`:
 
-```
+```diff
 --- a/samples/hello_world/src/main.c
 +++ b/samples/hello_world/src/main.c
 @@ -6,8 +6,14 @@

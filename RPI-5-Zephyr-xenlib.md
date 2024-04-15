@@ -70,4 +70,25 @@ CONFIG_XEN_VCH=y
 CONFIG_XSTAT=y
 CONFIG_XSTAT_SHELL_CMDS=y
 ```
+To test CONFIG_XEN_SHELL below diff can be applied to **samples/hello_world** `main.c`:
 
+```
+--- a/samples/hello_world/src/main.c
++++ b/samples/hello_world/src/main.c
+@@ -6,8 +6,14 @@
+ 
+ #include <stdio.h>
+ 
++#include <xen_dom_mgmt.h>
++#include <vch.h>
++
++struct xen_domain_cfg domd_cfg;
++
+ int main(void)
+ {
+        printf("Hello World! %s\n", CONFIG_BOARD);
++       vch_open(1, "abc", 1000, 1000, NULL);
+        return 0;
+ }
+
+```

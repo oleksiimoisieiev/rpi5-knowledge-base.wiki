@@ -271,6 +271,10 @@ and HW UART used as console by native Zephyr shall be disabled:
 };
 ```
 
+# Zephyr boot under XEN from u-boot
+
+
+
 # Zephyr links
 
 PRs with initial Zephyr RPI5 support:

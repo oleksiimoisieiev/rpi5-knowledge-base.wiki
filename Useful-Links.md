@@ -29,3 +29,7 @@ https://github.com/MichaelBell/rp1-hacking/
 u-boot RPI4/5:
 https://hechao.li/2021/12/20/Boot-Raspberry-Pi-4-Using-uboot-and-Initramfs/
 https://forums.raspberrypi.com/viewtopic.php?t=330177
+
+# Other
+
+[Include binary file with GNU ld linker script](https://stackoverflow.com/questions/327609/include-binary-file-with-gnu-ld-linker-script)

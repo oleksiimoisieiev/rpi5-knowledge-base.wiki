@@ -156,7 +156,7 @@ index 26dfabeecb..01590b3a86 100644
 
 Then the Zephyr DomUs can start using **vuart** "arm,sbsa-uart" by adding corresponding node to the device-tree:
 
-.. code-block::
+.. code-block::dts
 
     zephyr,console = &uart0;
 

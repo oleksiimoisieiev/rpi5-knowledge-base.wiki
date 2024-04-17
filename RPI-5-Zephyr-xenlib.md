@@ -41,6 +41,7 @@ zephyr_proj/
 4. In **Zephyr** project enable below Kconfig options:
 
 ```
+CONFIG_XEN_REGIONS=y
 CONFIG_XEN_GRANT_TABLE=y
 CONFIG_COMMON_LIBC_MALLOC=y
 CONFIG_XEN_EVENTS=y

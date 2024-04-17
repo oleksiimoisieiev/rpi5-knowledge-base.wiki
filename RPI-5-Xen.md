@@ -154,18 +154,19 @@ index 26dfabeecb..01590b3a86 100644
  fail:
 ```
 
-Then the DomUs can start using **vuart** "arm,sbsa-uart" by adding corresponding node to the device-tree:
+Then the Zephyr DomUs can start using **vuart** "arm,sbsa-uart" by adding corresponding node to the device-tree:
 
-```dts
+.. code-block::
+
     zephyr,console = &uart0;
 
-             uart0: serial@22000000 {
-                       compatible = "arm,sbsa-uart";
-                       reg = <0x0 0x22000000 0x0 0x1000>;
-                       interrupts = <GIC_SPI 32 IRQ_TYPE_LEVEL IRQ_DEFAULT_PRIORITY>;
-                       interrupt-names = "irq1";
-                       current-speed = <115200>;
-               };
+    uart0: serial@22000000 {
+           compatible = "arm,sbsa-uart";
+           reg = <0x0 0x22000000 0x0 0x1000>;
+           interrupts = <GIC_SPI 32 IRQ_TYPE_LEVEL IRQ_DEFAULT_PRIORITY>;
+           interrupt-names = "irq1";
+           current-speed = <115200>;
+    };
 
-```
+
 

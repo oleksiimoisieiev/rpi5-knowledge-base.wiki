@@ -1,3 +1,4 @@
+# **!!!!WIKI IS NOT RELEVANT ANYMORE. PLEASE UPDATE meta-xt-rpi5/wiki INSTEAD**
 # Overview
 
 This README file is the Main file fo the Knowledge base for RPI5 Project. 

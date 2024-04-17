@@ -119,3 +119,53 @@ NOTICE:  BL31: Built : 14:26:57, Jun 22 2023
 (XEN)
 (XEN) Reboot in five seconds...
 ```
+
+# XEN HACK to enable vuart "arm,sbsa-uart" by default
+
+XEN provides support for emulated **vuart** console which can be used for debug purposes in some cases when HVC console not working, for example. In case of Zephyr Dom0/U the XEN **"vuart"** is not implemented yet, so below HACK need to be applied to enable **vuart** "arm,sbsa-uart" by default:
+
+```diff
+diff --git a/xen/arch/arm/domain.c b/xen/arch/arm/domain.c
+index 26dfabeecb..01590b3a86 100644
+--- a/xen/arch/arm/domain.c
++++ b/xen/arch/arm/domain.c
+@@ -745,6 +745,9 @@ int arch_domain_create(struct domain *d,
+     if ( (rc = domain_io_init(d, count + MAX_IO_HANDLER)) != 0 )
+         goto fail;
+ 
++    if ( !is_hardware_domain(d) ) {
++       config->arch.nr_spis = MAX(config->arch.nr_spis, GUEST_VPL011_SPI - 32 + 1);
++    }
+     if ( (rc = domain_vgic_init(d, config->arch.nr_spis)) != 0 )
+         goto fail;
+ 
+@@ -787,6 +790,12 @@ int arch_domain_create(struct domain *d,
+ 
+     d->arch.vgsx_osid = config->arch.vgsx_osid;
+ 
++    if ( !is_hardware_domain(d) ) {
++               rc = domain_vpl011_init(d, NULL);
++                         if ( rc < 0 )
++                                 return rc;
++    }
++
+     return 0;
+ 
+ fail:
+```
+
+Then the DomUs can start using **vuart** "arm,sbsa-uart" by adding corresponding node to the device-tree:
+
+```dts
+    zephyr,console = &uart0;
+
+             uart0: serial@22000000 {
+                       compatible = "arm,sbsa-uart";
+                       reg = <0x0 0x22000000 0x0 0x1000>;
+                       interrupts = <GIC_SPI 32 IRQ_TYPE_LEVEL IRQ_DEFAULT_PRIORITY>;
+                       interrupt-names = "irq1";
+                       current-speed = <115200>;
+               };
+
+```
+
